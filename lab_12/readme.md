@@ -1930,7 +1930,7 @@ potwierdzenie operacji
 
 Zatem utwórzmy routing do usuwanie autora w `urls.py`:
 
-```django
+```python
     path(
         "authors/<int:author_id>/delete/",
         views.author_delete,
@@ -1940,7 +1940,7 @@ Zatem utwórzmy routing do usuwanie autora w `urls.py`:
 
 Następnie dodajmy stosowny widok do `views.py`:
 
-```django
+```python
 def author_delete(request, author_id):
     author = get_object_or_404(
         Author,
@@ -2029,7 +2029,7 @@ oraz utwórzmy nowy odpowiadający mu szablon HTML - `author_confirm_delete.html
 
 Dodatkowo do `author_add` w `views.py` zmodyfikujmy przekierowanie:
 
-```django
+```python
             author = form.save()
 
             return redirect(
@@ -2038,7 +2038,7 @@ Dodatkowo do `author_add` w `views.py` zmodyfikujmy przekierowanie:
             )
 ```
 
-oraz dodajmy linki do usuwania autora w `author_detail.html`:
+oraz dodajmy linki do edycji/usuwania autora oraz dodawania książki od strony autora w `author_detail.html`:
 
 ```django
             <a
@@ -2046,6 +2046,13 @@ oraz dodajmy linki do usuwania autora w `author_detail.html`:
                 href="{% url 'author_edit' author.id %}"
             >
                 Edytuj
+            </a>
+
+            <a
+                class="button-link"
+                href="{% url 'book_add' %}"
+            >
+                Dodaj książkę
             </a>
 
             <a
