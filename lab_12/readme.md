@@ -1866,6 +1866,22 @@ analogicznie:
 </h2>
 ```
 
+oraz dla tytułu:
+
+```django
+{% block title %}
+
+    {% if author %}
+        Edytuj {{ author.first_name }} {{ author.last_name }}
+    {% else %}
+        Dodaj autora
+    {% endif %}
+
+    — Biblioteka
+
+{% endblock %}
+```
+
 W przypadku edycji przekazujemy:
 
 ```python
@@ -1910,6 +1926,134 @@ Dlatego przy usuwaniu obiektów powiązanych relacjami szczególnie ważne jest:
 
 ```text
 potwierdzenie operacji
+```
+
+Zatem utwórzmy routing do usuwanie autora w `urls.py`:
+
+```django
+    path(
+        "authors/<int:author_id>/delete/",
+        views.author_delete,
+        name="author_delete",
+    ),
+```
+
+Następnie dodajmy stosowny widok do `views.py`:
+
+```django
+def author_delete(request, author_id):
+    author = get_object_or_404(
+        Author,
+        id=author_id,
+    )
+
+    if request.method == "POST":
+        author.delete()
+
+        return redirect(
+            "author_list",
+        )
+
+    context = {
+        "author": author,
+    }
+
+    return render(
+        request,
+        "biblioteka/author_confirm_delete.html",
+        context,
+    )
+```
+
+oraz utwórzmy nowy odpowiadający mu szablon HTML - `author_confirm_delete.html` w folderze `templates/biblioteka/`:
+
+```django
+{% extends "biblioteka/base.html" %}
+
+
+{% block title %}
+    Usuń autora — Biblioteka
+{% endblock %}
+
+
+{% block content %}
+
+    <section class="form-section">
+
+        <h2>Usuń autora</h2>
+
+        <p>
+            Czy na pewno chcesz usunąć:
+        </p>
+
+        <p>
+            <strong>
+                {{ author.first_name }} {{ author.last_name }}
+            </strong>
+        </p>
+
+        <p>
+            <strong><i>
+                Ostrzeżenie: spowoduje to również usunięcie wszystkich książek tego autora!
+            </i></strong>
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="form-actions">
+
+                <button
+                    class="danger-button"
+                    type="submit"
+                >
+                    Tak, usuń
+                </button>
+
+                <a
+                    class="button-link"
+                    href="{% url 'author_detail' author.id %}"
+                >
+                    Anuluj
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+{% endblock %}
+```
+
+Dodatkowo do `author_add` w `views.py` zmodyfikujmy przekierowanie:
+
+```django
+            author = form.save()
+
+            return redirect(
+                "author_detail",
+                author_id=author.id,
+            )
+```
+
+oraz dodajmy linki do usuwania autora w `author_detail.html`:
+
+```django
+            <a
+                class="button-link"
+                href="{% url 'author_edit' author.id %}"
+            >
+                Edytuj
+            </a>
+
+            <a
+                class="button-link danger-link"
+                href="{% url 'author_delete' author.id %}"
+            >
+                Usuń
+            </a>
 ```
 
 ---
