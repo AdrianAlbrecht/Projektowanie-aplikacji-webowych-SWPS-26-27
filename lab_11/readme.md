@@ -1330,6 +1330,7 @@ dodaj:
 <a
     class="button-link"
     href="{% url 'book_add' %}"
+    style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;"
 >
     Dodaj książkę
 </a>
@@ -1344,6 +1345,7 @@ Możemy umieścić go np. pod nagłówkiem:
     <a
         class="button-link"
         href="{% url 'book_add' %}"
+        style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;"
     >
         Dodaj książkę
     </a>
@@ -1364,22 +1366,22 @@ Dodaj przykładową książkę:
 
 ```text
 Tytuł:
-1984
+Cyberiada
 
 Autor:
-George Orwell
+Stanisław Lem
 
 Rok:
-1949
+1965
 
 Kategoria:
-Dystopia
+Science fiction
 
 Dostępna:
 Tak
 
 Opis:
-Powieść dystopijna.
+Zbiór opowiadań science fiction o przygodach dwóch konstruktorów, Trurla i Klapaucjusza, łączący fantastykę naukową, humor, satyrę oraz refleksje filozoficzne.
 ```
 
 Kliknij:
@@ -2011,6 +2013,7 @@ dodaj:
 <a
     class="button-link"
     href="{% url 'author_add' %}"
+    style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;"
 >
     Dodaj autora
 </a>
