@@ -1117,7 +1117,7 @@ dla zalogowanego użytkownika dodaj:
 
     {% csrf_token %}
 
-    <button type="submit">
+    <button type="submit" style="padding: 0px;">
         Wyloguj
     </button>
 
