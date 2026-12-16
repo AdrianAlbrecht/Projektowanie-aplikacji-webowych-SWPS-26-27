@@ -3075,8 +3075,7 @@ Po zakończeniu laboratorium nasze widoki powinny mieć następujące wymagania:
 | `book_detail` | `login_required` |
 | `author_list` | `login_required` |
 | `author_detail` | `login_required` |
-| `about` | `login_required` |
-| `contact` | `login_required` |
+| `contact` | brak — publiczna |
 | `book_add` | logowanie + uprawnienie `add_book` |
 | `book_edit` | logowanie + uprawnienie `change_book` |
 | `book_delete` | logowanie + uprawnienie `delete_book` |
