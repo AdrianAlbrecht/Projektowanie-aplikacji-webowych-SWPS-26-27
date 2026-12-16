@@ -3187,7 +3187,7 @@ Na koniec przyjmujemy:
 | Szczegóły książki | Nie | Tak | Tak |
 | Lista autorów | Nie | Tak | Tak |
 | Szczegóły autora | Nie | Tak | Tak |
-| O nas i Kontakt | Nie | Tak | Tak |
+| Kontakt | Tak | Tak | Tak |
 | Dodawanie książek i autorów | Nie | Nie | Tak |
 | Edycja książek i autorów | Nie | Nie | Tak |
 | Usuwanie książek i autorów | Nie | Nie | Tak |
