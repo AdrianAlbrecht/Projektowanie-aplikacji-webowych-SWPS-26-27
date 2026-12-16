@@ -969,19 +969,7 @@ LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
 ```
 
-Teraz:
-
-```text
-niezalogowany użytkownik
-```
-
-będzie kierowany do:
-
-```text
-login
-```
-
-a po poprawnym zalogowaniu użytkownik może wrócić do strony głównej.
+Teraz po poprawnym zalogowaniu/wylogowywaniu użytkownik automatycznie wraca do strony głównej. Aplikacja również wie, że stroną do logowania jest podstrona o nazwie referencyjnej `login`.
 
 ---
 
