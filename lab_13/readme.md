@@ -1142,7 +1142,7 @@ Fragment może wyglądać:
 
         {% csrf_token %}
 
-        <button type="submit">
+        <button type="submit" style="padding: 0px;">
             Wyloguj
         </button>
 
@@ -1194,11 +1194,13 @@ POST
 
 # 18. Mała poprawa CSS
 
-Dodaj do:
+Możesz dodać do CSS do:
 
 ```text
 styles.css
 ```
+
+fragment który zmodyfikuje nowy formularz, np.:
 
 ```css
 .logout-form {
@@ -1211,7 +1213,7 @@ styles.css
 }
 ```
 
-Jeżeli `nav` korzysta z Flexbox, formularz może znajdować się obok pozostałych elementów.
+Jeżeli `nav` korzysta z Flexbox, formularz może znajdować się obok pozostałych elementów. Nie jest to jednak wymagane, ponieważ zmieniliśmy style bezpośrednio w znaczniku.
 
 ---
 
@@ -1498,7 +1500,7 @@ Nasza docelowa polityka:
 
 ```text
 gość
-= strona główna i logowanie
+= strona główna, kontakt i logowanie
 
 czytelnik
 = przeglądanie książek i autorów
@@ -1636,8 +1638,6 @@ book_list
 book_detail
 author_list
 author_detail
-about
-contact
 ```
 
 Nie zmieniaj zawartości tych funkcji — umieść dekorator bezpośrednio nad ich definicjami.
@@ -1668,9 +1668,10 @@ Nie dodajemy dekoratora do:
 
 ```python
 home
+contact
 ```
 
-Strona główna oraz widok logowania pozostają publiczne.
+Strona główna, kontakt oraz widok logowania pozostają publiczne.
 
 Dzięki temu niezalogowany użytkownik może otworzyć Bibliotekę, ale nie może jeszcze przeglądać katalogu.
 
@@ -1700,15 +1701,11 @@ zastąp zawartość głównego elementu `nav` poniższym fragmentem. Nie usuwaj 
     <a href="{% url 'author_list' %}">
         Autorzy
     </a>
-
-    <a href="{% url 'about' %}">
-        O nas
-    </a>
-
-    <a href="{% url 'contact' %}">
-        Kontakt
-    </a>
-
+{% endif %}
+<a href="{% url 'contact' %}">
+    Kontakt
+</a>
+{% if user.is_authenticated %}
     {% if perms.auth.add_user %}
 
         <a href="{% url 'register' %}">
@@ -1730,7 +1727,7 @@ zastąp zawartość głównego elementu `nav` poniższym fragmentem. Nie usuwaj 
 
         {% csrf_token %}
 
-        <button type="submit">
+        <button type="submit" style="padding: 0px;">
             Wyloguj
         </button>
 
